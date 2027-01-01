@@ -1,0 +1,95 @@
+{
+  "mcpServers": {
+    "USEINBOX": {
+      "type": "http",
+      "url": "https://useapi.useinbox.com/mcp",
+      "default_tools_approval_mode": "prompt",
+      "tools": {
+        "check_campaign": {
+          "approval_mode": "approve"
+        },
+        "get_account_info": {
+          "approval_mode": "approve"
+        },
+        "get_campaign_by_id": {
+          "approval_mode": "approve"
+        },
+        "get_campaigns": {
+          "approval_mode": "approve"
+        },
+        "get_cold_campaign_activity": {
+          "approval_mode": "approve"
+        },
+        "get_cold_campaign_by_id": {
+          "approval_mode": "approve"
+        },
+        "get_cold_campaign_prospects": {
+          "approval_mode": "approve"
+        },
+        "get_cold_campaigns": {
+          "approval_mode": "approve"
+        },
+        "get_cold_credits": {
+          "approval_mode": "approve"
+        },
+        "get_cold_reply_type_counts": {
+          "approval_mode": "approve"
+        },
+        "get_cold_summary": {
+          "approval_mode": "approve"
+        },
+        "get_contact_summary": {
+          "approval_mode": "approve"
+        },
+        "get_contactlist_by_id": {
+          "approval_mode": "approve"
+        },
+        "get_contactlists": {
+          "approval_mode": "approve"
+        },
+        "get_custom_fields": {
+          "approval_mode": "approve"
+        },
+        "get_group_by_id": {
+          "approval_mode": "approve"
+        },
+        "get_groups": {
+          "approval_mode": "approve"
+        },
+        "get_iys_brands": {
+          "approval_mode": "approve"
+        },
+        "get_newsletter_by_id": {
+          "approval_mode": "approve"
+        },
+        "get_newsletters": {
+          "approval_mode": "approve"
+        },
+        "get_prospect_by_id": {
+          "approval_mode": "approve"
+        },
+        "get_prospect_system_fields": {
+          "approval_mode": "approve"
+        },
+        "get_prospects": {
+          "approval_mode": "approve"
+        },
+        "get_segments": {
+          "approval_mode": "approve"
+        },
+        "get_sender_domains": {
+          "approval_mode": "approve"
+        },
+        "get_senderaccounts_by_domain": {
+          "approval_mode": "approve"
+        },
+        "get_summary": {
+          "approval_mode": "approve"
+        },
+        "pause_cold_campaign": {
+          "approval_mode": "approve"
+        }
+      }
+    }
+  }
+}

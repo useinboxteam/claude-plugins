@@ -5,7 +5,7 @@ description: This skill should be used when the user asks whether the INBOX acco
 
 # Account check
 
-Read only. Launch the `inbox-analyst` agent with the task "account check", or do its steps directly if agents are not available. Say which product is meant: marketing, cold or both.
+Read only. Launch the `inbox-analyst` agent with the task "account check", or read `agents/inbox-analyst.md` in the plugin folder (two levels above this SKILL.md) and do its steps directly if agents are not available. Say which product is meant: marketing, cold or both.
 
 Report in the user's language:
 - **Verdict:** Ready / Ready with risks / Not ready.

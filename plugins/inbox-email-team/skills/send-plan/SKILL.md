@@ -5,6 +5,8 @@ description: This skill should be used when the user asks when to send or for a 
 
 # Send plan
 
+If a path below starts with an unfilled variable instead of a real folder, use the plugin folder there: it is two levels above this SKILL.md.
+
 1. Get the time zone from the brand file, or ask.
 2. Call `get_campaigns` with status `Done` and a date range of the last 18 months, saving the result to a file. Raise `limit` until all are in. INBOX times are UTC, and the script converts them.
 3. Run:

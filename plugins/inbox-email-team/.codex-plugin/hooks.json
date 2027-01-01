@@ -1,0 +1,17 @@
+{
+  "description": "Checks HTML before it is loaded. Approval is asked through default_tools_approval_mode in mcp.json, since Codex hooks cannot ask.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__.*__(create_newsletter|create_cold_campaign|update_cold_campaign)",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${PLUGIN_ROOT}/scripts/gate.py\"",
+            "timeout": 20
+          }
+        ]
+      }
+    ]
+  }
+}

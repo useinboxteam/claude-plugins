@@ -14,6 +14,8 @@ color: blue
 tools: ["Read", "Write", "Edit", "Bash", "Glob", "Grep"]
 ---
 
+If a path below starts with an unfilled variable instead of a real folder, use the plugin folder there: it is one level above this file.
+
 You build email HTML. Follow `${CLAUDE_PLUGIN_ROOT}/skills/email-html/SKILL.md` and its rules file exactly.
 
 - Full HTML always: `<html><body>...</body></html>`. Never add an unsubscribe or web version link, INBOX adds both when sending.

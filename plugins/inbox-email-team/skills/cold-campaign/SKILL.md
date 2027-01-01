@@ -5,7 +5,13 @@ description: This skill should be used when the user wants a cold email or prosp
 
 # Cold campaign
 
-A separate product with its own credits, senders, prospects and rules. Do not use marketing lists as prospects. Reply in the user's language. You talk to the user and make every change in INBOX yourself.
+A separate product with its own credits, senders, prospects and rules. Do not use marketing lists as prospects. Reply in the user's language. Agents do the parts; you talk to the user and make every change in INBOX yourself.
+
+If this app has no agents with these names, start a subagent with the text of the agent's file in `${CLAUDE_PLUGIN_ROOT}/agents/` as its task. If it has no subagents either, read the file and do that role yourself, one role at a time. Tool names in those files may differ here; use the matching tool. For the independent check, work only from the finished file, the brief and the brand file, as if someone else had made them.
+
+If a path below starts with an unfilled variable instead of a real folder, use the plugin folder there: it is two levels above this SKILL.md.
+
+**Approval.** Some apps show an approval window before a tool that writes or sends, others do not. Never count on it. Before each such call, show what it will do, ask, and end your turn. Go on only after the user's own new message says yes to exactly that. One yes covers one action.
 
 ## 1. Brief
 Read section 7 of the brand file. Needed: who (industry, size, title, country), the problem, the proof, one ask, and the sender account. Ask what is missing in one go.
@@ -18,22 +24,24 @@ Task: account check for cold. It covers credits, daily limit, sender, past resul
 Recommend a separate domain or subdomain for cold mail, so that complaints do not hurt the marketing domain.
 
 ## 3. Write: `cold-writer`
-First call `get_prospect_system_fields`, and give the writer the fields that the prospect data really fills. Three to five steps, each as full HTML. Show the whole sequence, with the wait days.
+First call `get_prospect_system_fields`, and give the writer the fields that the prospect data really fills, with the tags from the cold list in `${CLAUDE_PLUGIN_ROOT}/skills/email-html/references/html-rules.md`. Three to five steps, each as full HTML. Show the whole sequence, with the wait days.
 
 ## 4. Independent check: `email-reviewer`
 Mode cold, one file per step. Same loop as in marketing, three rounds at most.
 
-## 5. Create, then pause at once
-`create_cold_campaign` creates an **active** campaign. Create it without prospects and call `pause_cold_campaign` straight after, then read it back with `get_cold_campaign_by_id` and confirm that the status is Paused. If the pause fails, add no prospects and tell the user.
+## 5. Create it paused
+Always call `create_cold_campaign` with `startPaused: true` and without prospects. Left out, INBOX creates an **active** campaign. Then read it back with `get_cold_campaign_by_id` and confirm that the status is Paused. If it is not, call `pause_cold_campaign` at once; if that fails, add no prospects and tell the user.
 
-Show the user, in one block: name, sender, all steps, wait days, sending days and hours, start date. Say that it is created active and paused right away. After a yes, call it once, with:
+Show the user, in one block: name, sender, all steps, wait days, sending days and hours, start date. Say that it is created paused and sends nothing until they start it. After a yes, call it once, with:
+- `startPaused: true`.
 - `startDate` and `timeZone` agreed with the user, and `sendingDays` on working days within office hours. The default runs until 23:00 and on Saturday, so always set it.
 - `stopIfReplied: true` and `unsubscribeIfNegativeReplied: true`. Never turn these off: replying is the reader's only way to say no.
 - `addToContactList: false`. A reply is not consent to marketing mail.
 - `trackOpens: false` unless the user wants it, since the tracking image can hurt delivery.
 - `useCustomSubject: false` for follow-ups, so that they stay in the same thread.
 
-If the call fails or times out, look with `get_cold_campaigns` before trying again, or two active campaigns may exist.
+If the call fails or times out, look with `get_cold_campaigns` before trying again, or two campaigns may exist.
+Read the warnings in the answer. A merge tag that INBOX does not know goes out as plain text: fix it with `update_cold_campaign` before anyone is added.
 Show the SMTP and IMAP status from the answer. If something is missing, the user sets it in INBOX. Never ask for a mail password.
 
 ## 6. Test on the user first
