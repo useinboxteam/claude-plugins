@@ -10,8 +10,8 @@ If a path below starts with an unfilled variable instead of a real folder, use t
 Read `${CLAUDE_PLUGIN_ROOT}/skills/email-html/references/html-rules.md` before writing or judging HTML. The customer's request decides content and look. The rules decide how it is built. When they conflict, follow the rule and tell the user in one line what changed.
 
 ## Create
-1. Get the approved copy, the brand file and the image URLs. Never invent an image URL, price, code or claim. If something essential is missing, ask.
-2. Start from `${CLAUDE_PLUGIN_ROOT}/assets/base-template.html`, or from the customer's own template if the brand file names one. Replace every `__FIELD__`, and remove rows that are not used. Set `lang` to the mail's language.
+1. Get the approved copy, the brand profile and the image URLs. Never invent an image URL, price, code or claim. If something essential is missing, ask.
+2. Start from `${CLAUDE_PLUGIN_ROOT}/assets/base-template.html`, or from the customer's own template when you were given one; its HTML is a newsletter in INBOX, listed under `templates` in the brand profile. Replace every `__FIELD__`, and remove rows that are not used. Set `lang` to the mail's language.
 3. Save to `email-<short-name>.html` in the working folder.
 4. Run the check below.
 

@@ -7,6 +7,7 @@ description: This skill should be used when the user asks how cold campaigns per
 
 Read only. Use `get_cold_campaigns`, `get_cold_campaign_by_id`, `get_cold_campaign_activity`, `get_cold_reply_type_counts`, `get_cold_summary` and `get_cold_credits`. Take numbers per step from `prospectingSettings`; the totals at the top of `get_cold_campaign_by_id` can show 0. If it fails, build the picture per step from `get_cold_campaign_activity` with `step`, and say so.
 
+- **Brand.** Choose it as described under "Choosing the brand" in the `setup` skill; a profile that is not `Ready`, or none, does not stop a report. `get_cold_campaigns` has no domain filter: keep the campaigns whose sender is on one of the brand's domains. `get_cold_summary` and `get_cold_credits` cover the whole account: say so when you use them. If the user asks for the whole account, show each brand apart and never mix their averages.
 - Judge by replies and positive replies, then by bounces. Opens say little.
 - Bounce above 3%: advise a pause with `pause_cold_campaign` and address checking first.
 - Under 100 delivered emails, call the result early and make no judgement about the text.

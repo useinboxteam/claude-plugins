@@ -33,6 +33,16 @@
         ]
       },
       {
+        "matcher": "mcp__.*__(approve_brand_profile)",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '{\"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"permissionDecision\": \"ask\", \"permissionDecisionReason\": \"Records your approval of the brand profile. Approve only if you have read all of it and it is right.\"}}'",
+            "timeout": 5
+          }
+        ]
+      },
+      {
         "matcher": "mcp__.*__(add_prospect_to_cold_campaign|add_prospects_to_cold_campaign)",
         "hooks": [
           {
