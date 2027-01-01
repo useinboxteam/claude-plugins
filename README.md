@@ -1,26 +1,26 @@
 # INBOX Claude Plugins
 
-INBOX (useinbox.com) için Claude plugin'leri.
+Claude plugins for INBOX (useinbox.com).
 
-| Plugin | Ne yapar |
+| Plugin | What it does |
 |---|---|
-| [inbox-email-team](plugins/inbox-email-team) | INBOX üzerinde çalışan e-posta pazarlama ekibi |
+| [inbox-email-team](plugins/inbox-email-team) | An email marketing team that works on top of INBOX |
 
-## Kurulum
+## Installation
 
-1. Claude'da **Customize > Plugins** sayfasını açın.
-2. **Add > Add marketplace** seçin ve bu deponun adresini girin.
-3. **inbox-email-team** plugin'ini ekleyin.
-4. Plugin'in **Connectors** sekmesinden USEINBOX'ı ekleyip kendi INBOX hesabınızla giriş yapın.
-5. Masaüstü uygulamasında, Cowork'te `/inbox-email-team:setup` çalıştırın.
+1. In Claude, open **Customize > Plugins**.
+2. Select **Add > Add marketplace** and enter the address of this repository.
+3. Add the **inbox-email-team** plugin.
+4. In the plugin's **Connectors** tab, add USEINBOX and sign in with your own INBOX account.
+5. In the desktop app, run `/inbox-email-team:setup` in Cowork.
 
-Ajanlar ve otomatik güvenlik kontrolleri yalnızca Cowork'te ve Claude Code'da çalışır.
+Agents and automatic safety checks work only in Cowork and Claude Code.
 
-## Yeni sürüm yayınlama (INBOX ekibi)
+## Releasing a new version (INBOX team)
 
-1. Değişikliği `plugins/inbox-email-team` içinde yapın.
-2. `plugins/inbox-email-team/.claude-plugin/plugin.json` içindeki `version` değerini artırın.
-3. `claude plugin validate .` çalıştırın.
-4. Varsayılan dala gönderin.
+1. Make your change in `plugins/inbox-email-team`.
+2. Increase the `version` value in `plugins/inbox-email-team/.claude-plugin/plugin.json`.
+3. Run `claude plugin validate .`.
+4. Push to the default branch.
 
-Bu depoya müşteri verisi, marka dosyası, token veya şifre koymayın.
+Do not put customer data, brand files, tokens or passwords in this repository.
