@@ -1,0 +1,15 @@
+{
+  "name": "inbox-claude-plugins",
+  "description": "Claude plugins for INBOX (useinbox.com)",
+  "owner": {
+    "name": "INBOX",
+    "url": "https://useinbox.com"
+  },
+  "plugins": [
+    {
+      "name": "inbox-email-team",
+      "source": "./plugins/inbox-email-team",
+      "description": "An email marketing team that works on top of INBOX"
+    }
+  ]
+}

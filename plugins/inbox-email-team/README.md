@@ -1,54 +1,54 @@
 # INBOX Email Team (v0.6.0)
 
-INBOX hesabı üzerinde çalışan e-posta pazarlama ekibi. Marketing ve Cold aynı pakette, ayrı akışlardır.
+An email marketing team that works on top of an INBOX account. Marketing and Cold ship in the same package but are separate workflows.
 
-## Ekip
-| Ajan | Görev | Ürün |
+## Team
+| Agent | Role | Product |
 |---|---|---|
-| inbox-analyst | Hesap, liste, geçmiş sonuçlar, gönderim zamanı. Yalnızca okur | İkisi |
-| email-copywriter | Konu satırı ve metin | Marketing |
+| inbox-analyst | Account, lists, past results, send time. Read-only | Both |
+| email-copywriter | Subject line and copy | Marketing |
 | email-designer | HTML | Marketing |
-| cold-writer | Cold e-posta dizisi | Cold |
-| email-reviewer | Bağımsız son kontrol. Düzenleme yapmaz | İkisi |
+| cold-writer | Cold email sequence | Cold |
+| email-reviewer | Independent final check. Does not edit | Both |
 
-## Komutlar
-| Komut | İş |
+## Commands
+| Command | Purpose |
 |---|---|
-| `/inbox-email-team:setup` | Kurulum ve marka dosyası |
-| `/inbox-email-team:account-check` | Gönderime hazır mıyız? |
-| `/inbox-email-team:marketing-campaign` | Fikirden zamanlanmış gönderime kampanya |
-| `/inbox-email-team:send-plan` | Geçmişe göre gün ve saat, takvim |
-| `/inbox-email-team:email-html` | HTML oluşturma ve kontrol |
-| `/inbox-email-team:marketing-report` | Kampanya raporu |
-| `/inbox-email-team:cold-campaign` | Cold dizi kurulumu |
-| `/inbox-email-team:cold-report` | Cold sonuçları |
+| `/inbox-email-team:setup` | Setup and brand file |
+| `/inbox-email-team:account-check` | Are we ready to send? |
+| `/inbox-email-team:marketing-campaign` | Campaign from idea to scheduled send |
+| `/inbox-email-team:send-plan` | Day and time based on past results, calendar |
+| `/inbox-email-team:email-html` | Create and check HTML |
+| `/inbox-email-team:marketing-report` | Campaign report |
+| `/inbox-email-team:cold-campaign` | Cold sequence setup |
+| `/inbox-email-team:cold-report` | Cold results |
 
-Komut yazmak şart değil: "Cuma için indirim maili hazırla" demek yeterlidir.
+You don't have to type a command: "Prepare a discount email for Friday" is enough.
 
-## Müşteride kurulum
-1. Müşterinin INBOX hesabında gönderici, alan adı kayıtları (SPF, DKIM, DMARC) ve marketing için kişi listesi hazır olmalı.
-2. Plugin müşterinin Claude'una eklenir ve USEINBOX bağlantısına müşterinin INBOX hesabıyla giriş yapılır.
-3. Müşteri için bir Claude Project açılır.
-4. `setup` çalıştırılır; çıkan `inbox-brand.md` Project'e eklenir.
-5. Test alıcılarına ilk e-posta gönderilir; isim etiketi ile INBOX'ın eklediği abonelikten çıkma ve web versiyon bağlantıları kontrol edilir.
+## Customer setup
+1. The customer's INBOX account must have a sender, domain records (SPF, DKIM, DMARC) and, for marketing, a contact list ready.
+2. The plugin is added to the customer's Claude, and the USEINBOX connection is signed in with the customer's INBOX account.
+3. A Claude Project is created for the customer.
+4. `setup` is run; the resulting `inbox-brand.md` is added to the Project.
+5. The first email is sent to test recipients; the name tag and the unsubscribe and web version links added by INBOX are checked.
 
-## Güvenlik
-- INBOX'a yazan veya e-posta gönderen her araçtan önce onay istenir.
-- Hatalı HTML yüklenmeden önce otomatik olarak durdurulur. Bunun için `python3` gerekir.
-- Ajanlar INBOX'ta değişiklik yapmaz; değişikliği ana sohbet, onaydan sonra yapar.
-- Bu iki otomatik kontrol, hook desteği olmayan Claude ortamlarında çalışmaz. Orada aynı kurallar talimat olarak geçerlidir.
+## Safety
+- Approval is requested before every tool that writes to INBOX or sends email.
+- Invalid HTML is automatically stopped before it is uploaded. This requires `python3`.
+- Agents do not make changes in INBOX; the main conversation makes them, after approval.
+- These two automatic checks do not work in Claude environments without hook support. There, the same rules apply as instructions.
 
-## Cold hakkında
-- Kampanya aktif oluşur; plugin onu kişi eklemeden hemen duraklatır. Kişiler duraklatılmışken eklenir, gönderim ayrı bir onayla başlatılır.
-- Cold e-postada üyelikten ayrılma bağlantısı yoktur. Her adımda "istemezseniz yanıt verin" anlamında bir cümle bulunur.
-- Hayır diyen kişi onayla hesap genelinde engellenir. Engelleme, süren dizileri durdurmaz; kişi başka aktif dizideyse panelden çıkarılır.
+## About Cold
+- A campaign is active when created; the plugin pauses it immediately, before adding any contacts. Contacts are added while it is paused, and sending is started with a separate approval.
+- Cold emails have no unsubscribe link. Every step includes a sentence meaning "reply if you'd rather not hear from me".
+- Anyone who says no is blocked account-wide, after approval. Blocking does not stop running sequences; if the person is in another active sequence, they are removed from it in the INBOX panel.
 
-## Marketing gönderimi
-1. `check_campaign` alıcıları sayar, gönderici ve hesabı kontrol eder; hiçbir şey oluşturmaz.
-2. Kullanıcı konu, gönderici, liste, alıcı sayısı ve zamanı tek ekranda görüp onaylar.
-3. `create_campaign`, 10 dakika geçerli tek kullanımlık kodla kampanyayı zamanlar.
+## Marketing sends
+1. `check_campaign` counts the recipients and checks the sender and account; it creates nothing.
+2. The user sees the subject, sender, list, recipient count and time on one screen and approves.
+3. `create_campaign` schedules the campaign with a single-use code valid for 10 minutes.
 
-## Bilinen sınır
-- Ad dahil tüm kişisel alanlar hesaba özeldir ve `get_custom_fields` ile okunur.
-- Yüklenen bülten güncellenemez; değişiklikte yeni sürüm yüklenir.
-- Kişi listesi INBOX panelinden yüklenir.
+## Known limitations
+- All personalization fields, including the name, are account-specific and are read with `get_custom_fields`.
+- An uploaded newsletter cannot be updated; changes are uploaded as a new version.
+- Contact lists are uploaded from the INBOX panel.
