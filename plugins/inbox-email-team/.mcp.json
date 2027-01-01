@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "USEINBOX": { "type": "http", "url": "https://useapi.useinbox.com/mcp" }
+  }
+}

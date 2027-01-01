@@ -1,0 +1,14 @@
+---
+name: account-check
+description: This skill should be used when the user asks whether the INBOX account is ready to send, for example "check my account", "can we send", "hesabı kontrol et", "gönderime hazır mıyız", "SPF DKIM kontrolü". Reads only, and covers credits, senders, domain records, lists and past bounce rates.
+---
+
+# Account check
+
+Read only. Launch the `inbox-analyst` agent with the task "account check", or do its steps directly if agents are not available. Say which product is meant: marketing, cold or both.
+
+Report in the user's language:
+- **Verdict:** Ready / Ready with risks / Not ready.
+- **Must fix:** each item with what was found, why it matters and who fixes it.
+- **Should fix.**
+- **Could not check:** every tool that failed or returned `resultStatus: false`. Never count these as passed.

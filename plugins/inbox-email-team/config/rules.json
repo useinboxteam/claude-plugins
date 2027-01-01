@@ -1,0 +1,22 @@
+{
+  "_note": "Limits used by scripts/check_html.py. Marketing merge tags differ per account: take them from get_custom_fields and pass them with --tags.",
+  "marketing": {
+    "max_kb": 100,
+    "max_width_px": 700,
+    "known_merge_tags": [],
+    "subject_max_chars": 60,
+    "preheader_min_chars": 35,
+    "preheader_max_chars": 110
+  },
+  "cold": {
+    "max_kb": 20,
+    "known_merge_tags": [
+      "{{first_name}}"
+    ],
+    "max_links": 1,
+    "max_images": 0,
+    "min_words": 30,
+    "max_words": 130,
+    "subject_max_chars": 50
+  }
+}
