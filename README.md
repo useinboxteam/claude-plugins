@@ -38,4 +38,4 @@ See [Claude and Codex](plugins/inbox-email-team/README.md#claude-and-codex) for 
 4. Run `claude plugin validate .`.
 5. Push to the default branch.
 
-Do not put customer data, brand files, tokens or passwords in this repository.
+Do not put customer data, brand details, tokens or passwords in this repository.

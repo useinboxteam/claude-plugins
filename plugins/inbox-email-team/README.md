@@ -1,4 +1,4 @@
-# INBOX Email Team (v0.7.0)
+# INBOX Email Team (v0.8.0)
 
 An email marketing team that works on top of an INBOX account. Marketing and Cold ship in the same package but are separate workflows.
 
@@ -14,7 +14,7 @@ An email marketing team that works on top of an INBOX account. Marketing and Col
 ## Commands
 | Command | Purpose |
 |---|---|
-| `/inbox-email-team:setup` | Setup and brand file |
+| `/inbox-email-team:setup` | Connect the account, see and approve the brand profile |
 | `/inbox-email-team:account-check` | Are we ready to send? |
 | `/inbox-email-team:marketing-campaign` | Campaign from idea to scheduled send |
 | `/inbox-email-team:send-plan` | Day and time based on past results, calendar |
@@ -25,11 +25,16 @@ An email marketing team that works on top of an INBOX account. Marketing and Col
 
 You don't have to type a command: "Prepare a discount email for Friday" is enough.
 
+## Brand profile
+Brand details, voice, offers, allowed claims, logo, colours, templates and test recipients are stored in the customer's INBOX account. The INBOX team prepares them as a paid one-time setup, and the customer approves them. The plugin reads them with `get_brand_profile`, so there is no file to copy and the same profile works in every app.
+
+Without an approved profile, the plugin checks the account, reports results and shows drafts in the chat. It is instructed not to load or send anything.
+
 ## Customer setup
 1. The customer's INBOX account must have a sender, domain records (SPF, DKIM, DMARC) and, for marketing, a contact list ready.
 2. The plugin is added to the customer's Claude, and the USEINBOX connection is signed in with the customer's INBOX account.
-3. A Claude Project is created for the customer.
-4. `setup` is run; the resulting `inbox-brand.md` is added to the Project.
+3. The INBOX team prepares the brand profile in the admin panel and sends it for approval.
+4. The customer runs `setup`, reads the profile and approves it.
 5. The first email is sent to test recipients; the name tag and the unsubscribe and web version links added by INBOX are checked.
 
 ## Safety
