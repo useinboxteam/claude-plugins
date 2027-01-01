@@ -16,12 +16,12 @@ If a path below starts with an unfilled variable instead of a real folder, use t
 **Marketing means people on a contact list who agreed to get mail.** If the user wants to reach people who never signed up, move to `cold-campaign`. Never send a marketing newsletter to cold prospects, or the reverse.
 
 ## 1. Brief
-Call `get_brand_profile`. If its status is not `Ready`, follow the status table in the `setup` skill: drafts only, nothing is loaded or sent. Otherwise use it as it is.
+Choose the brand and read its profile, as described under "Choosing the brand" in `${CLAUDE_PLUGIN_ROOT}/skills/setup/SKILL.md`. If its status is not `Ready`, follow the status table there: drafts only, nothing is loaded or sent.
 
 From the user's message take goal, audience, offer, action and date. Ask only what blocks the work, in one go. Personal fields, the first name included, come from `get_custom_fields` (see "Finding merge tags" in the `email-html` rules).
 
 ## 2. Check and plan: `inbox-analyst`
-Task: account check for marketing, the right list or segment, send time, and what worked before.
+Give it the brand, its domains, sender and lists. Task: account check for marketing, the right list or segment of this brand, send time, and what worked before.
 - **No contact list, or an empty one:** stop. Tell the user to upload contacts in INBOX, and what the file needs: email address, first name, language, consent source. Copy work may go on if they want.
 - **Not ready:** show what must be fixed before a send. The draft can continue.
 
@@ -39,7 +39,7 @@ On FAIL, send the findings to the designer or copywriter and check again. After 
 
 ## 6. Load and test
 Show the preview, subject, preheader and open warnings. Then, each after a yes:
-1. `create_newsletter` with the exact approved HTML. Keep the returned ID.
+1. `create_newsletter` with the exact approved HTML and the brand's `domainId`, the one its marketing sender is on. Keep the returned ID.
 2. `send_test_email` to the test recipients in the brand profile. Never use a contact list here.
 
 Ask the user to look at the test on a phone and a computer, click every link, and check that the name tag filled in, and that the unsubscribe and web version links INBOX adds are there and work. If a test email does not carry them, say that this is still open, and never add them by hand.
@@ -60,7 +60,7 @@ Only after the test email was approved. It creates nothing.
 `check_campaign` does not report unknown merge tags, broken images or wrong link targets. Steps 5 and 6 stay necessary.
 
 ## 8. Approve and schedule: `create_campaign`
-Show in one block, from the answer and not from memory: **subject, sender name and address, lists, recipient count, date and time in the user's time zone and in the account's, İYS choice, every open warning.** Say that a yes schedules a real send. Ask for a yes to exactly that.
+Show in one block, from the answer and not from memory: **brand, subject, sender name and address, lists, recipient count, date and time in the user's time zone and in the account's, İYS choice, every open warning.** Say that a yes schedules a real send. Ask for a yes to exactly that. If the sender's domain is not one of the brand's `domains`, stop.
 
 - The code is valid for 10 minutes and for one use. If it ran out, or anything changed (subject, HTML, list, time), check again and ask again.
 - An earlier "go ahead" or a yes to the test email is not a yes to this block.

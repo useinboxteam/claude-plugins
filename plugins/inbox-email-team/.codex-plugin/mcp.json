@@ -11,7 +11,10 @@
         "get_account_info": {
           "approval_mode": "approve"
         },
-        "get_brand_profile": {
+        "get_brand_profile_by_id": {
+          "approval_mode": "approve"
+        },
+        "get_brand_profiles": {
           "approval_mode": "approve"
         },
         "get_campaign_by_id": {

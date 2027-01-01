@@ -7,8 +7,8 @@ description: This skill should be used when the user asks when to send or for a 
 
 If a path below starts with an unfilled variable instead of a real folder, use the plugin folder there: it is two levels above this SKILL.md.
 
-1. Get the time zone from `get_brand_profile`, or ask.
-2. Call `get_campaigns` with status `Done` and a date range of the last 18 months, saving the result to a file. Raise `limit` until all are in. INBOX times are UTC, and the script converts them.
+1. Choose the brand as described under "Choosing the brand" in `${CLAUDE_PLUGIN_ROOT}/skills/setup/SKILL.md`, and take its time zone, or ask. Without a profile, ask for the sending domain and time zone.
+2. Call `get_campaigns` with status `Done`, the brand's `domain` (one call per domain) and a date range of the last 18 months, saving the result to a file. Raise `limit` until all are in. INBOX times are UTC, and the script converts them.
 3. Run:
 ```
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/send_time.py" campaigns.json --tz Europe/Istanbul

@@ -14,14 +14,14 @@ If a path below starts with an unfilled variable instead of a real folder, use t
 **Approval.** Some apps show an approval window before a tool that writes or sends, others do not. Never count on it. Before each such call, show what it will do, ask, and end your turn. Go on only after the user's own new message says yes to exactly that. One yes covers one action.
 
 ## 1. Brief
-Call `get_brand_profile`. If its status is not `Ready`, follow the status table in the `setup` skill: drafts only, nothing is loaded or sent. Otherwise use it as it is.
+Choose the brand and read its profile, as described under "Choosing the brand" in `${CLAUDE_PLUGIN_ROOT}/skills/setup/SKILL.md`. If its status is not `Ready`, follow the status table there: drafts only, nothing is loaded or sent.
 
 Use its `cold` part. Needed: who (industry, size, title, country), the problem, the proof, one ask, and the sender account. Ask what is missing in one go.
 
 Ask how the prospects were collected and in which countries they are. Rules for unasked business mail differ by country (in Türkiye also IYS and KVKK, in the EU GDPR and local law). State the open point and let the customer confirm it with their adviser. Do not declare a list legal. Do not help with scraped private addresses or bought consumer lists.
 
 ## 2. Check: `inbox-analyst`
-Task: account check for cold. It covers credits, daily limit, sender, past results and prospects already in other sequences.
+Give it the brand, its domains and sender. Task: account check for cold. It covers credits, daily limit, sender, past results and prospects already in other sequences.
 
 Recommend a separate domain or subdomain for cold mail, so that complaints do not hurt the marketing domain.
 
@@ -34,7 +34,7 @@ Mode cold, one file per step. Same loop as in marketing, three rounds at most.
 ## 5. Create it paused
 Always call `create_cold_campaign` with `startPaused: true` and without prospects. Left out, INBOX creates an **active** campaign. Then read it back with `get_cold_campaign_by_id` and confirm that the status is Paused. If it is not, call `pause_cold_campaign` at once; if that fails, add no prospects and tell the user.
 
-Show the user, in one block: name, sender, all steps, wait days, sending days and hours, start date. Say that it is created paused and sends nothing until they start it. After a yes, call it once, with:
+Show the user, in one block: brand, name (start it with the brand's name when the account has several), sender, all steps, wait days, sending days and hours, start date. Say that it is created paused and sends nothing until they start it. After a yes, call it once, with:
 - `startPaused: true`.
 - `startDate` and `timeZone` agreed with the user, and `sendingDays` on working days within office hours. The default runs until 23:00 and on Saturday, so always set it.
 - `stopIfReplied: true` and `unsubscribeIfNegativeReplied: true`. Never turn these off: replying is the reader's only way to say no.
@@ -55,7 +55,7 @@ Check that the status is Paused before adding. In an active campaign, adding a p
 2. After a yes, add the first group, at most 20 people, with `add_prospects_to_cold_campaign`. Report every address that was refused, with the reason.
 
 ## 8. Activate = start sending
-Show in one block: campaign, sender, number of people, daily volume, first send time, credits left, and two finished sample emails with real rows filled in. Ask for a yes to exactly that, then call `activate_cold_campaign` and read the status back.
+Show in one block: brand, campaign, sender, number of people, daily volume, first send time, credits left, and two finished sample emails with real rows filled in. Ask for a yes to exactly that, then call `activate_cold_campaign` and read the status back.
 Add later groups of up to 100 the same way, after the user has seen the first results: pause, add, show, activate.
 Activating again also sends steps that came due during a pause. After a long pause, say how many people that may reach.
 
@@ -64,7 +64,7 @@ Wrong text, wrong list, bounce above 3%, or complaints: advise `pause_cold_campa
 
 ## 10. When someone says no
 Without an unsubscribe page, this is the customer's duty. Law in many countries still requires a working way to refuse, also for business mail. Tell the customer to read replies every working day. For each person who says no:
-1. `block_prospect` with that one email address, after a yes. Block a whole domain only when the user asks for it in clear words.
+1. `block_prospect` with that one email address, after a yes. The block holds for the whole account, so for every brand in it: say so. Block a whole domain only when the user asks for it in clear words.
 2. A block does **not** stop sequences that already run. Look for the address in the other active campaigns with `get_cold_campaign_prospects`. If it is there, tell the user, and have it removed in the INBOX panel before the next step goes out.
 3. If the person speaks for a whole company that should never be contacted, tell the user to ask the INBOX team to add it to `neverContact` in the brand profile.
 
