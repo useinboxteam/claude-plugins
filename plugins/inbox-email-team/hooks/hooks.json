@@ -27,7 +27,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "echo '{\"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"permissionDecision\": \"ask\", \"permissionDecisionReason\": \"This creates an ACTIVE cold campaign. It starts sending as soon as it has prospects.\"}}'",
+            "command": "echo '{\"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"permissionDecision\": \"ask\", \"permissionDecisionReason\": \"This creates a cold campaign in the INBOX account. It is created paused and sends nothing until it is activated.\"}}'",
             "timeout": 5
           }
         ]

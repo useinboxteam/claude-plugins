@@ -5,6 +5,8 @@ description: This skill should be used when the user asks to create, fix, conver
 
 # Email HTML
 
+If a path below starts with an unfilled variable instead of a real folder, use the plugin folder there: it is two levels above this SKILL.md.
+
 Read `${CLAUDE_PLUGIN_ROOT}/skills/email-html/references/html-rules.md` before writing or judging HTML. The customer's request decides content and look. The rules decide how it is built. When they conflict, follow the rule and tell the user in one line what changed.
 
 ## Create

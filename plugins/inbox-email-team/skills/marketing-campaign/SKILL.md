@@ -5,7 +5,13 @@ description: This skill should be used when the user wants a marketing email or 
 
 # Marketing campaign
 
-You lead the team. Agents do the parts; you talk to the user, get approvals and make every change in INBOX yourself. If agents are not available, read the agent's file in `${CLAUDE_PLUGIN_ROOT}/agents/` and do that role in turn. Reply in the user's language.
+You lead the team. Agents do the parts; you talk to the user, get approvals and make every change in INBOX yourself. Reply in the user's language.
+
+If this app has no agents with these names, start a subagent with the text of the agent's file in `${CLAUDE_PLUGIN_ROOT}/agents/` as its task. If it has no subagents either, read the file and do that role yourself, one role at a time. Tool names in those files may differ here; use the matching tool. For the independent check, work only from the finished file, the brief and the brand file, as if someone else had made them.
+
+If a path below starts with an unfilled variable instead of a real folder, use the plugin folder there: it is two levels above this SKILL.md.
+
+**Approval.** Some apps show an approval window before a tool that writes or sends, others do not. Never count on it. Before each such call, show what it will do, ask, and end your turn. Go on only after the user's own new message says yes to exactly that. One yes covers one action.
 
 **Marketing means people on a contact list who agreed to get mail.** If the user wants to reach people who never signed up, move to `cold-campaign`. Never send a marketing newsletter to cold prospects, or the reverse.
 

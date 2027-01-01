@@ -11,7 +11,21 @@
   "cold": {
     "max_kb": 20,
     "known_merge_tags": [
-      "{{first_name}}"
+      "{{Firstname}}",
+      "{{Lastname}}",
+      "{{Company}}",
+      "{{Job Title}}",
+      "{{Phone Number}}",
+      "{{Website}}",
+      "{{Industry}}",
+      "{{Country}}",
+      "{{City}}",
+      "{{District}}",
+      "{{Field 1}}",
+      "{{Field 2}}",
+      "{{Field 3}}",
+      "{{Field 4}}",
+      "{{Field 5}}"
     ],
     "max_links": 1,
     "max_images": 0,
